@@ -1,0 +1,180 @@
+<div class="container">
+  <div class="row">
+    <div class="offset-md-3 col-md-6">
+      <div class="card p-3 my-2">
+        <form #signUpForm="ngForm" (ngSubmit)="onsubmit()">
+          <div class="form-group">
+            <label for="userName">User Name</label>
+            <input
+              required
+              ngModel
+              #userName="ngModel"
+              name="userName"
+              pattern="[A-Za-z]+"
+              minlength="6"
+              maxlength="10"
+              type="text"
+              class="form-control"
+            />
+            <strong
+              class="text-danger"
+              *ngIf="userName.touched && userName.hasError('required')"
+            >
+              UserName is an required field !!!
+            </strong>
+              <strong
+              class="text-danger"
+              *ngIf="userName.touched && userName.hasError('maxlength')"
+            >
+              UserName is an required field !!!
+            </strong>
+
+            <strong
+              class="text-danger"
+              *ngIf="userName.dirty && userName.hasError('pattern')"
+            >
+              UserName should have only Alphabets !!!
+            </strong>
+
+            <strong
+              class="text-danger"
+              *ngIf="userName.dirty && userName.hasError('minlength')"
+            >
+              MinLength of username should be
+              {{userName.errors?.['minlength'].requiredLength}} and length is
+              {{userName.errors?.['minlength'].actualLength}}
+            </strong>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              #email="ngModel"
+              required
+              ngModel
+              name="email"
+              pattern="[a-zA-Z0-9.-_]{1,}@[a-zA-Z.-]{2,}[.]{1}[a-zA-Z]{2,}"
+              type="text"
+              class="form-control"
+            />
+
+            <strong
+              class="text-danger"
+              *ngIf="email.touched && email.hasError('required')"
+            >
+              Email is required field !!!
+            </strong>
+            <strong
+              class="text-danger"
+              *ngIf="email.dirty && email.hasError('pattern')"
+              >Please enter valid email-id !</strong
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="secretQuestion">Secret Question</label>
+            <select
+              required
+              ngModel
+              #secretQuestion="ngModel"
+              id="secretQuestion"
+              name="secretQuestion"
+              class="form-control"
+            >
+              <option value="favBook">Fav Book</option>
+              <option value="favSport">Fav Sport</option>
+            </select>
+            <strong
+              class="text-danger"
+              *ngIf="
+                secretQuestion.touched && secretQuestion.hasError('required')
+              "
+            >
+              Favourite question is mandatory field !!!
+            </strong>
+          </div>
+
+          <div class="form-group">
+            <label for="answer">Answer</label>
+            <textarea
+              name="answer"
+              ngModel
+              required
+              rows="2"
+              #answer="ngModel"
+              type="text"
+              class="form-control"
+            ></textarea>
+            <strong
+              class="text-danger"
+              *ngIf="answer.touched && answer.hasError('required')"
+            >
+              Answer is required field !!!
+            </strong>
+          </div>
+
+          <div class="form-group">
+            <label for="isSubsscribed">
+              <input
+                type="checkbox"
+                ngModel
+                id="isSubsscribed"
+                name="isSubsscribed"
+              />
+              Subscribe for daily mails</label
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="mocPhone" class="mr-3">
+              <input
+                value="phone"
+                ngModel
+                #mocPhone="ngModel"
+                required
+                name="mocContact"
+                id="mocPhone"
+                type="radio"
+              />Phone
+            </label>
+            <strong
+              class="'text-danger"
+              *ngIf="mocPhone.touched && mocPhone.hasError('required')"
+            >
+              it is an required field !!!!
+            </strong>
+
+            <label for="mocEmail">
+              <input
+                value="email"
+                ngModel
+                #mocEmail="ngModel"
+                required
+                name="mocContact"
+                id="mocEmail"
+                type="radio"
+              />Email
+            </label>
+            <strong
+              class="'text-danger"
+              *ngIf="mocEmail.touched && mocEmail.hasError('required')"
+            >
+              it is an required field !!!!
+            </strong>
+          </div>
+
+          <button
+            [disabled]="signUpForm.invalid"
+            type="submit"
+            class="btn btn-primary mr-3"
+          >
+            Sign UP
+          </button>
+          <button type="button" (click)="patchdata()" class="btn btn-primary">
+            Edit
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
